@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+
+# Withheld from the public repository (see README, "Data and Code Availability")
+datasets/*/100_queries_combined.jsonl
+datasets/combined_malicious_corpus.jsonl
+construct_adaptive_attack.py

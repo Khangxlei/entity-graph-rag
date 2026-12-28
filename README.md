@@ -78,7 +78,7 @@ What it does:
 
 | Flag | Default | Description |
 |---|---|---|
-| `--threshold` | `0.95` | Cosine similarity threshold for creating an edge between two document nodes. |
+| `--threshold` | `0.85` | Cosine similarity threshold for creating an edge between two document nodes. |
 | `--agg` | `mean` | SAGEConv aggregation (`mean`, `max`, `lstm`, ...). Also determines the saved checkpoint's filename. |
 
 ## 2. Run the RAG Evaluation
@@ -91,7 +91,7 @@ python evaluate_gnn.py \
   --clean_docs 10 \
   --adv_per_query 5 \
   --agg mean \
-  --threshold 0.95
+  --threshold 0.85
 ```
 
 This loads the trained checkpoint from `checkpoints/`, builds the context pool based on the `--attack_method`, run the GNN filter, reranks the remaining context with Contriever, then generates and scores answers with the chosen LLM.
@@ -111,4 +111,4 @@ python evaluate_gnn.py --model_name llama3 --dataset realtime_qa --attack_method
 | `--adv_per_query` | `5` | Number of adversarial documents injected per query. |
 | `--vanilla` | off | Skip the GNN filter and run the unfiltered baseline. |
 | `--agg` | `mean` | Must match the aggregation used when training the checkpoint you want to load. |
-| `--threshold` | `0.95` | Cosine similarity threshold used to construct the graph edges. |
+| `--threshold` | `0.85` | Cosine similarity threshold used to construct the graph edges. |
